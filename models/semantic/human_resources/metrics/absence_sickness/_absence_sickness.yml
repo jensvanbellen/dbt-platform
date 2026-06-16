@@ -1,0 +1,15 @@
+metrics:
+  - name: absence_rate
+    description: "The absence rate"
+    label: Absence Rate
+    type: ratio
+    type_params:
+      numerator: absence_days
+      denominator: employee_working_days
+  - name: sickness_rate
+    description: "The sickness rate"
+    label: Sickness Rate
+    type: ratio
+    type_params:
+      numerator: sickness_days
+      denominator: employee_working_days

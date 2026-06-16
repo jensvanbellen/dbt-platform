@@ -1,0 +1,170 @@
+semantic_models:
+  - name: absence
+    description: 'Semantic Model for Absences'
+    model: ref('int_absence_sickness')
+    defaults:
+      agg_time_dimension: date
+
+    entities:
+      - name: absence_sickness
+        type: primary
+        expr: CONCAT(date, location_id, employee_id)
+
+    measures:
+      - name: absence_hours
+        description: "The sum of absence hours of employees"
+        expr: absence_hours
+        agg: sum
+      - name: absence_days
+        description: "The absence days and numerator of the absence rate"
+        expr: absence_days
+        agg: sum
+      - name: employee_working_days
+        description: "The working days of all employees"
+        expr: employee_working_days
+        agg: sum
+      - name: sickness_days
+        description: "The sickness days and numerator of the sickness rate"
+        expr: sickness_days
+        agg: sum
+
+    dimensions:
+      - name: date
+        type: time
+        expr: date
+        type_params:
+          time_granularity: day
+      - name: world_wide
+        type: categorical
+        expr: world_wide
+      - name: territory
+        type: categorical
+        expr: territory
+      - name: country
+        type: categorical
+        expr: country
+      - name: business_unit
+        type: categorical
+        expr: business_unit
+      - name: location_id
+        type: categorical
+        expr: location_id
+      - name: location_type
+        type: categorical
+        expr: location_type
+      - name: absence_category
+        type: categorical
+        expr: absence_category
+
+  - name: paid_absence_rates_day
+    description: 'Semantic Model for Paid Absence Rates'
+    model: ref('paid_absence_rates_day')
+    defaults:
+      agg_time_dimension: date_day
+
+    entities:
+      - name: paid_absence
+        type: primary
+        expr: CONCAT(date_day, business_unit, team_name, location_type, absence_category)
+
+    measures:
+      - name: numerator_absence_rate
+        description: "The sum of paid absence hours of employees and numerator of the paid absence rate"
+        agg: sum
+      - name: numerator_sick_rate
+        description: "The sum of paid sick hours of employees and numerator of the paid sick rate"
+        agg: sum
+      - name: numerator_leave_rate
+        description: "The sum of paid leave hours of employees and numerator of the paid leave rate"
+        agg: sum
+      - name: denominator_absence_rates
+        description: "The sum of all paid hours (absence and worked) of employees and denominator for all three absence rates"
+        agg: sum
+
+    dimensions:
+      - name: date_day
+        type: time
+        type_params:
+          time_granularity: day
+      - name: world_wide
+        type: categorical
+      - name: territory
+        type: categorical
+      - name: country
+        type: categorical
+      - name: business_unit
+        type: categorical
+      - name: location_id
+        type: categorical
+      - name: location_type
+        type: categorical
+      - name: absence_category
+        type: categorical
+      - name: team_name
+        type: categorical
+      - name: department_name
+        type: categorical
+
+metrics:
+  - name: absence_hours
+    type: simple
+    type_params:
+      measure: absence_hours
+    label: absence hours
+    filter: |
+      {{ Dimension('absence_sickness__absence_category') }} <> 'Other'
+  - name: sickness_hours
+    type: simple
+    type_params:
+      measure: absence_hours
+    label: sickness hours
+    filter: |
+      {{ Dimension('absence_sickness__absence_category') }} IN ('Sickness - Paid','Sickness - Unpaid')
+  - name: social_leave_hours
+    type: simple
+    type_params:
+      measure: absence_hours
+    label: social leave hours
+    filter: |
+      {{ Dimension('absence_sickness__absence_category') }} = 'Social Leave'
+  - name: absence_days
+    type: simple
+    type_params:
+      measure: absence_days
+    label: absence days
+  - name: employee_working_days
+    type: simple
+    type_params:
+      measure: employee_working_days
+    label: employee working days
+  - name: sickness_days
+    type: simple
+    type_params:
+      measure: sickness_days
+    label: sickness days
+  - name: numerator_absence_rate
+    type: simple
+    type_params:
+      measure: numerator_absence_rate
+    label: paid absence hours
+    filter: |
+      {{ Dimension('paid_absence__absence_category') }} IN ('Sickness - Paid', 'Work Accident - Paid', 'Leave - Paid', 'Leave - Care', 'Holiday - Public')
+  - name: numerator_sick_rate
+    type: simple
+    type_params:
+      measure: numerator_sick_rate
+    label: paid sick hours
+    filter: |
+      {{ Dimension('paid_absence__absence_category') }} IN ('Sickness - Paid', 'Work Accident - Paid')
+  - name: numerator_leave_rate
+    type: simple
+    type_params:
+      measure: numerator_leave_rate
+    label: paid leave hours
+    filter: |
+      {{ Dimension('paid_absence__absence_category') }} IN ('Leave - Paid', 'Leave - Care', 'Holiday - Public')
+  - name: denominator_absence_rates
+    type: simple
+    type_params:
+      measure: denominator_absence_rates
+    label: total paid hours

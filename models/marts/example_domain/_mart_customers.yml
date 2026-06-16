@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: mart_customers
+    description: '{{ doc("table_mart_customers") }}'
+    config:
+      tags:
+        - marts
+        - example_domain
+    columns:
+      - name: customer_id
+        description: '{{ doc("col_customer_id") }}'
+        data_type: varchar
+        data_tests:
+          - not_null
+          - unique
+
+      - name: email_address
+        description: '{{ doc("col_email_address") }}'
+        data_type: varchar
+        config:
+          meta:
+            pii_tag: pii_email
+
+      - name: first_name
+        description: '{{ doc("col_first_name") }}'
+        data_type: varchar
+        config:
+          meta:
+            pii_tag: pii_string
+
+      - name: last_name
+        description: '{{ doc("col_last_name") }}'
+        data_type: varchar
+        config:
+          meta:
+            pii_tag: pii_string
+
+      - name: subscription_status
+        description: '{{ doc("col_subscription_status") }}'
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['active', 'cancelled', 'paused', 'pending']
+
+      - name: customer_type_name
+        description: '{{ doc("col_customer_type_name") }}'
+        data_type: varchar
+
+      - name: country_code
+        description: '{{ doc("col_country_code") }}'
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: city
+        description: '{{ doc("col_city") }}'
+        data_type: varchar
+
+      - name: total_subscriptions
+        description: '{{ doc("col_total_subscriptions") }}'
+        data_type: number
+        data_tests:
+          - not_null
+
+      - name: first_subscription_date
+        description: '{{ doc("col_first_subscription_date") }}'
+        data_type: timestamp_tz
+
+      - name: latest_subscription_date
+        description: '{{ doc("col_latest_subscription_date") }}'
+        data_type: timestamp_tz
+
+      - name: active_subscription_count
+        description: '{{ doc("col_active_subscription_count") }}'
+        data_type: number
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        description: '{{ doc("col_total_orders") }}'
+        data_type: number
+        data_tests:
+          - not_null
+
+      - name: total_revenue_usd
+        description: '{{ doc("col_total_revenue_usd") }}'
+        data_type: number
+        data_tests:
+          - not_null
+
+      - name: last_order_date
+        description: '{{ doc("col_last_order_date") }}'
+        data_type: timestamp_tz
+
+      - name: is_active_last_90_days
+        description: '{{ doc("col_is_active_last_90_days") }}'
+        data_type: boolean
+        data_tests:
+          - not_null
+
+      - name: created_at
+        description: '{{ doc("col_created_at") }}'
+        data_type: timestamp_tz
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        description: '{{ doc("col_updated_at") }}'
+        data_type: timestamp_tz

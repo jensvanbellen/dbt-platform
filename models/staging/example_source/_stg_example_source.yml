@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_example_customers
+    description: '{{ doc("table_stg_example_customers") }}'
+    config:
+      tags:
+        - staging
+        - example_source
+    columns:
+      - name: customer_id
+        description: '{{ doc("col_customer_id") }}'
+        data_type: varchar
+        data_tests:
+          - not_null
+          - unique
+
+      - name: email_address
+        description: '{{ doc("col_email_address") }}'
+        data_type: varchar
+        config:
+          meta:
+            pii_tag: pii_email
+        data_tests:
+          - not_null
+
+      - name: first_name
+        description: '{{ doc("col_first_name") }}'
+        data_type: varchar
+        config:
+          meta:
+            pii_tag: pii_string
+
+      - name: last_name
+        description: '{{ doc("col_last_name") }}'
+        data_type: varchar
+        config:
+          meta:
+            pii_tag: pii_string
+
+      - name: date_of_birth
+        description: '{{ doc("col_date_of_birth") }}'
+        data_type: date
+        config:
+          meta:
+            pii_tag: pii_temporal
+
+      - name: subscription_status
+        description: '{{ doc("col_subscription_status") }}'
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['active', 'cancelled', 'paused', 'pending']
+
+      - name: country_code
+        description: '{{ doc("col_country_code") }}'
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: created_at
+        description: '{{ doc("col_created_at") }}'
+        data_type: timestamp_tz
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        description: '{{ doc("col_updated_at") }}'
+        data_type: timestamp_tz
+
+      - name: _fivetran_synced
+        description: '{{ doc("col_fivetran_synced") }}'
+        data_type: timestamp_tz

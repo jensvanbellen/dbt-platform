@@ -1,0 +1,195 @@
+# ============================================================================
+# PROJECT CONFIGURATION
+# ============================================================================
+name: 'your_dbt_project'
+version: '1.0.0'
+config-version: 2
+
+# Minimum dbt version required.
+require-dbt-version: [">=1.10.0", "<1.12.0"]
+
+profile: 'your_dbt_project'
+
+# ============================================================================
+# FILE PATHS
+# ============================================================================
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+docs-paths: ["docs"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Directories to be removed by `dbt clean`.
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "dbt_internal_packages"
+
+# ============================================================================
+# QUOTING CONFIGURATION
+# ============================================================================
+quoting:
+  database: false
+  schema: false
+  identifier: false
+
+# ============================================================================
+# MODEL CONFIGURATION
+# ============================================================================
+models:
+  # Global post-hook: applies Snowflake tag-based PII masking after every model build.
+  +post-hook:
+    - "{{ apply_pii_tags() }}"
+
+  # ----------------------------------------------------------------------------
+  # EXTERNAL PACKAGES
+  # ----------------------------------------------------------------------------
+
+  # HubSpot Package
+  hubspot:
+    +schema: hubspot
+    staging:
+      +schema: hubspot
+
+  # Payment Provider Package (e.g., Stripe)
+  stripe:
+    +schema: payment_provider
+    staging:
+      +schema: payment_provider
+
+  # Jira Package
+  jira:
+    +schema: jira
+    staging:
+      +schema: jira
+
+  # Ad Reporting Packages
+  facebook_ads:
+    +tags: ['job_ad_reporting']
+  google_ads:
+    +tags: ['job_ad_reporting']
+  ad_reporting:
+    +tags: ['job_ad_reporting']
+
+  # ----------------------------------------------------------------------------
+  # INTERNAL MODELS — by layer
+  # ----------------------------------------------------------------------------
+
+  your_dbt_project:
+
+    staging:
+      +materialized: view
+      +schema: staging
+
+    intermediate:
+      +materialized: ephemeral
+
+    marts:
+      +materialized: table
+      +schema: analytics_reporting
+
+    metrics:
+      +materialized: table
+      +schema: analytics_metrics
+
+    semantic:
+      +materialized: table
+      +schema: analytics_semantic
+
+    reverse_etl:
+      +materialized: table
+      +schema: analytics_reverse_etl
+
+# ============================================================================
+# SEED CONFIGURATION
+# ============================================================================
+seeds:
+  your_dbt_project:
+    +schema: seeds
+
+# ============================================================================
+# SNAPSHOT CONFIGURATION
+# ============================================================================
+snapshots:
+  your_dbt_project:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +updated_at: updated_at
+
+# ============================================================================
+# PACKAGE VARIABLES
+# ============================================================================
+vars:
+  # HubSpot Package Configuration
+  hubspot_using_contact_merge_audits: false
+  hubspot_using_deal_contact: false
+  hubspot_using_engagement_calls: false
+  hubspot_using_engagement_emails: true
+  hubspot_using_engagement_meetings: false
+  hubspot_using_engagement_notes: false
+  hubspot_using_engagement_tasks: false
+  hubspot_engagement_deal_enabled: false
+  hubspot_engagement_task_enabled: false
+
+  # Ad Reporting Configuration
+  facebook_ads_schema: facebook_ads
+  google_ads_schema: google_ads
+  ad_reporting__metricflow_time_spine_enabled: false
+  ad_reporting__amazon_ads_enabled: false
+  ad_reporting__apple_search_ads_enabled: false
+  ad_reporting__linkedin_ads_enabled: false
+  ad_reporting__microsoft_ads_enabled: false
+  ad_reporting__pinterest_ads_enabled: false
+  ad_reporting__reddit_ads_enabled: false
+  ad_reporting__snapchat_ads_enabled: false
+  ad_reporting__tiktok_ads_enabled: false
+  ad_reporting__twitter_ads_enabled: false
+
+  # Payment Provider Package Configuration
+  stripe__using_subscription_history: true
+  stripe__using_invoices: true
+  stripe__using_payment_method: true
+  stripe__using_subscriptions: true
+  stripe__using_credit_notes: true
+  stripe__convert_values: true
+  stripe__standardized_billing_model_enabled: false
+  fivetran__remove_empty_table_warnings: true
+
+  # Union multiple payment connections (one per region/market)
+  stripe_sources:
+    - database: YOUR_DATABASE_PRD
+      schema: payment_region_1
+      name: payment_region_1
+    - database: YOUR_DATABASE_PRD
+      schema: payment_region_2
+      name: payment_region_2
+    - database: YOUR_DATABASE_PRD
+      schema: payment_region_3
+      name: payment_region_3
+
+  # Jira Configuration
+  jira_using_sprints: false
+  jira_using_components: true
+  jira_using_versions: false
+  jira_using_teams: false
+  jira_using_priorities: true
+  jira_include_comments: false
+  jira_include_conversations: false
+
+# ============================================================================
+# QUERY CONFIGURATION
+# ============================================================================
+query-comment:
+  comment: "{{ query_comment(node) }}"
+  append: true
+
+# ============================================================================
+# FLAGS
+# ============================================================================
+flags:
+  use_colors: true
+  partial_parse: true
+  send_anonymous_usage_stats: false
+  require_generic_test_arguments_property: true

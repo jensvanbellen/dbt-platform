@@ -1,0 +1,26 @@
+packages:
+  # Core utilities.
+  - package: dbt-labs/dbt_utils
+    version: 1.3.3
+  - package: dbt-labs/codegen
+    version: 0.14.1
+  - package: godatadriven/dbt_date
+    version: 0.18.0
+
+  # Data quality & testing.
+  - package: metaplane/dbt_expectations
+    version: 0.10.10
+
+  # Infrastructure & security.
+  - package: dbt-labs/dbt_external_tables
+    version: 0.12.2
+
+  # Source integrations.
+  - package: fivetran/hubspot
+    version: 1.7.2
+  - package: fivetran/stripe
+    version: 1.7.0
+  - package: fivetran/ad_reporting
+    version: 2.6.0
+  - package: fivetran/jira
+    version: 1.9.0

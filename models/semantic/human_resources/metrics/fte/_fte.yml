@@ -1,0 +1,96 @@
+semantic_models:
+  - name: paid_absence_fte_day
+    description: 'Semantic Model for Paid Absence FTE'
+    model: ref('paid_absence_fte_day')
+    defaults:
+      agg_time_dimension: date_day
+
+    entities:
+      - name: paid_absence_fte
+        type: primary
+        expr: concat(date_day, business_unit, location_type)
+
+    measures:
+      - name: numerator_paid_absence_fte
+        description: "The sum of paid absence hours of employees and numerator of the FTE"
+        agg: sum
+      - name: denominator_paid_absence_fte
+        description: "The sum of all FTE hours (based on country regulations, public holidays and weekends) of employees and denominator of FTE"
+        agg: sum
+
+    dimensions:
+      - name: date_day
+        type: time
+        type_params:
+          time_granularity: day
+      - name: world_wide
+        type: categorical
+      - name: territory
+        type: categorical
+      - name: country
+        type: categorical
+      - name: business_unit
+        type: categorical
+      - name: location_id
+        type: categorical
+      - name: location_type
+        type: categorical
+
+  - name: worked_fte_day
+    description: 'Semantic Model for Worked FTE'
+    model: ref('worked_fte_day')
+    defaults:
+      agg_time_dimension: date_day
+
+    entities:
+      - name: worked_fte
+        type: primary
+        expr: concat(date_day, business_unit, country, location_type, district)
+
+    measures:
+      - name: numerator_worked_fte
+        description: "The sum of worked hours of employees and numerator of the FTE"
+        agg: sum
+      - name: denominator_worked_fte
+        description: "The sum of all FTE hours (based on country regulations, public holidays and weekends) of employees and denominator of FTE"
+        agg: sum
+
+    dimensions:
+      - name: date_day
+        type: time
+        type_params:
+          time_granularity: day
+      - name: world_wide
+        type: categorical
+      - name: territory
+        type: categorical
+      - name: country
+        type: categorical
+      - name: business_unit
+        type: categorical
+      - name: location_id
+        type: categorical
+      - name: location_type
+        type: categorical
+
+metrics:
+  - name: numerator_paid_absence_fte
+    type: simple
+    type_params:
+      measure: numerator_paid_absence_fte
+    label: paid absence hours (FTE numerator)
+  - name: denominator_paid_absence_fte
+    type: simple
+    type_params:
+      measure: denominator_paid_absence_fte
+    label: workable hours (FTE denominator)
+  - name: numerator_worked_fte
+    type: simple
+    type_params:
+      measure: numerator_worked_fte
+    label: hours worked
+  - name: denominator_worked_fte
+    type: simple
+    type_params:
+      measure: denominator_worked_fte
+    label: workable hours

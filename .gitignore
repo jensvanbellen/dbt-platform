@@ -1,0 +1,39 @@
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.py[codz]
+*.so
+build/
+dist/
+*.egg-info/
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Keys / secrets
+*.pem
+*.key
+*.p8
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# uv
+uv.lock

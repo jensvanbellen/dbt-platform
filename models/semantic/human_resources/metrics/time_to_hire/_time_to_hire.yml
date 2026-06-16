@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: time_to_hire
+    description: '{{ doc("table_time_to_hire") }}'
+    columns:
+      - name: year
+        description: '{{ doc("col_year") }}'
+
+      - name: quarter
+        description: '{{ doc("col_quarter") }}'
+
+      - name: month
+        description: '{{ doc("col_month") }}'
+
+      - name: week
+        description: '{{ doc("col_week") }}'
+
+      - name: day
+        description: '{{ doc("col_day") }}'
+
+      - name: date_day
+        description: '{{ doc("col_date_day") }}'
+
+      - name: world_wide
+        description: '{{ doc("col_world_wide") }}'
+
+      - name: territory
+        description: '{{ doc("col_territory") }}'
+
+      - name: country
+        description: '{{ doc("col_country") }}'
+
+      - name: business_unit
+        description: '{{ doc("col_business_unit") }}'
+
+      - name: position_location
+        description: '{{ doc("col_position_location") }}'
+
+      - name: position_name
+        description: '{{ doc("col_position_name") }}'
+
+      - name: transitioned_by_user_name
+        description: '{{ doc("col_transitioned_by_user_name") }}'
+
+      - name: total_applicants
+        description: '{{ doc("col_total_applicants") }}'
+
+      - name: total_time_to_hire
+        description: '{{ doc("col_total_time_to_hire") }}'

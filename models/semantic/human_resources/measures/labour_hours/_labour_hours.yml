@@ -1,0 +1,61 @@
+semantic_models:
+  - name: labour_hours
+    description: 'Semantic Model for Labour Hours'
+    model: ref('int_labour_hours_worked')
+    defaults:
+      agg_time_dimension: hour_date
+
+    entities:
+      - name: labour_hours
+        type: primary
+        expr: concat(hour_date, district, department_name, team_name, office_id, card_accountant_number, card_id, hour_id)
+
+    measures:
+      - name: labour_hours_worked
+        description: "The sum of labour hours worked"
+        expr: hours_hours
+        agg: sum
+      - name: labour_hours_planned
+        description: "The sum of labour hours planned"
+        expr: planned_hours
+        agg: sum
+
+    dimensions:
+      - name: hour_date
+        type: time
+        expr: hour_date
+        type_params:
+          time_granularity: day
+      - name: world_wide
+        type: categorical
+        expr: world_wide
+      - name: territory
+        type: categorical
+        expr: territory
+      - name: country
+        type: categorical
+        expr: country
+      - name: business_unit
+        type: categorical
+        expr: business_unit
+      - name: location_type
+        type: categorical
+        expr: location_type
+      - name: department_name
+        type: categorical
+        expr: department_name
+      - name: team_name
+        type: categorical
+        expr: team_name
+
+metrics:
+  - name: labour_hours_worked
+    type: simple
+    type_params:
+      measure: labour_hours_worked
+    label: labour hours worked
+  - name: labour_hours_planned
+    type: simple
+    type_params:
+      measure: labour_hours_planned
+    label: labour hours planned

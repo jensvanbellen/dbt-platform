@@ -55,3 +55,8 @@ uv run dbt docs generate && uv run dbt docs serve
 ```
 
 Configure your Snowflake credentials in `~/.dbt/profiles.yml` targeting `YOUR_SNOWFLAKE_ACCOUNT`.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for
+copyright information.

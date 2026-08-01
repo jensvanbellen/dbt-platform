@@ -3,6 +3,7 @@ name = "your-dbt-project"
 version = "1.0.0"
 description = "Production dbt + Snowflake data platform."
 readme = "README.md"
+license = { text = "Apache-2.0" }
 
 requires-python = ">=3.11,<3.12"
 
